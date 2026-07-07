@@ -7,6 +7,7 @@ import org.kde.plasma.components as PlasmaComponents
 
 import QtQuick.Controls 2.0 as QQC2
 
+import QtQuick.Effects
 import "utils.js" as Utils
 
 Item{
@@ -188,9 +189,15 @@ Item{
 
     QQC2.Label {
         visible: cfg.showNowPlaying
-        text: mprisItem.artist + (mprisItem.track ? " - " + mprisItem.track : "")
-        style: Text.Raised
-        styleColor: "gray"
+        text: mprisItem.artist ? mprisItem.artist + (mprisItem.track ? " - " + mprisItem.track : "") : mprisItem.album ? mprisItem.album + (mprisItem.track ? " - " + mprisItem.track : "") : mprisItem.track
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: "#cc000000"
+            shadowBlur: 0.8
+            shadowHorizontalOffset: 0
+            shadowVerticalOffset: 0
+        }
         maximumLineCount: 1
         anchors.centerIn: parent
         width: parent.width - 10

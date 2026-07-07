@@ -27,6 +27,7 @@ Item {
     readonly property string track: loaded ? mpris2Model.currentPlayer.track : ""
     readonly property string artist: loaded ? mpris2Model.currentPlayer.artist : ""
     readonly property bool isPlaying: loaded ? mpris2Model.currentPlayer.playbackStatus === Mpris.PlaybackStatus.Playing : false
+    readonly property string album: loaded ? mpris2Model.currentPlayer.album : ""
 
     Mpris.Mpris2Model {
         id: mpris2Model
